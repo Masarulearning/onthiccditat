@@ -1,5 +1,5 @@
 /* Bản web dùng được khi mất mạng. Trang chính lấy bản mới trên mạng trước, không có mạng mới dùng bản đã lưu. */
-const KHO = 'onthi-dtbs1-c018cc39', TEP = ["./", "manifest.webmanifest", "bieu-tuong-192.png"];
+const KHO = 'onthi-dtbs1-f391c46f', TEP = ["./", "manifest.webmanifest", "bieu-tuong-192.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(KHO).then(c => c.addAll(TEP)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('onthi-dtbs1-') && x !== KHO).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
